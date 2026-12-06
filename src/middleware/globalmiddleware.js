@@ -1,0 +1,65 @@
+import { validationResult } from "express-validator";
+import { verifyToken } from "../utils/jwtvalid.js";
+import User from "../models/user.js";
+export class GlobalMiddleware {
+  static error(req, res, next) {
+    const errors = validationResult(req); // this is used to initialize the validators assigned to the functions
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    } else {
+      next();
+    }
+  }
+
+  static auth(req, res, next) {
+    /* this is used to validate user to move from page to page in website or app
+            and carry out operations in the site or app.
+            it is used for verifying user token.
+            */
+    const header = req.headers.authorization;
+    if (!header) {
+      return res.status(401).json({
+        message: "NOT AUTHORIZED",
+      });
+    }
+    const token = header.split(" ")[1]; // we are tring to split the text bearer from the token to avoid error there should be space ' here '
+    try {
+      const verify = verifyToken(token); // carrying out token verification and knowning if it has expired
+      req.currentUser = verify; // saving the details in verify into variable req.currentUser e.g of destructuring
+      next();
+    } catch (err) {
+      console.log(err);
+      return res.status(401).json({
+        message: "INVALID TOKEN OR TOKEN EXPIRED",
+      });
+    }
+  }
+  static async banner(req, res, next) {
+    try {
+      const user = req.currentUser;
+
+      if (!user || user.Role !== "Admin") {
+        return res.status(401).json({
+          message: "Unauthorized User - Only admin can create banner",
+        });
+      }
+      next();
+    } catch (error) {
+      next(error);
+    }
+  }
+  static async cities(req, res, next) {
+    try {
+      const user = req.currentUser;
+
+      if (!user || user.Role !== "Admin") {
+        return res.status(401).json({
+          message: "Unauthorized User - Only admin can create Cities",
+        });
+      }
+      next();
+    } catch (error) {
+      next(error);
+    }
+  }
+}
