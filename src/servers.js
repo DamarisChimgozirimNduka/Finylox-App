@@ -40,9 +40,8 @@ export class Server {
   }
 
   setConfig() {
-    let allowedOrigins = [
-      "http://localhost:3000",
-    ]; /*this is where i will put my frontend url to grant them access to the backend */
+    let allowedOrigins =
+      []; /*this is where i will put my frontend url to grant them access to the backend */
     this.app.use(
       cors({
         origin: allowedOrigins,

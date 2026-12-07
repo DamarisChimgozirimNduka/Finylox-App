@@ -25,6 +25,40 @@ export class VendorValidator {
           return true;
         }),
       body("restaurantAddress").trim().notEmpty().withMessage("Cant be Empty"),
+      body("openTime")
+        .trim()
+        .notEmpty()
+        .withMessage("Cant be Empty")
+        .custom(async (value) => {
+          /* I am making sure that the time comes in this format */
+          if (!/^\d{1,2}:\d{2}(am|pm)$/.test(value)) {
+            throw new Error("OpenTime must be in this format 8:00am");
+          }
+          return true;
+        }),
+      body("closeTime")
+        .trim()
+        .notEmpty()
+        .withMessage("Cant be Empty")
+        .custom(async (value) => {
+          /* I am making sure that the time comes in this format */
+          if (!/^\d{1,2}:\d{2}(am|pm)$/.test(value)) {
+            throw new Error("CloseTime must be in this format");
+          }
+          return true;
+        }),
+      ,
+      body("deliveryTime")
+        .trim()
+        .notEmpty()
+        .withMessage("Cant be Empty")
+        .custom(async (value) => {
+          /* I am making sure that the time comes in this format */
+          if (!/^\d{1,2}:\d{2}(am|pm)$/.test(value)) {
+            throw new Error("DeliveryTime must be in this format 8:00am");
+          }
+          return true;
+        }),
     ];
   }
   static updateVendor() {
@@ -53,6 +87,40 @@ export class VendorValidator {
         .trim()
         .notEmpty()
         .withMessage("Cant be Empty"),
+      body("newOpenTime")
+        .trim()
+        .notEmpty()
+        .withMessage("Cant be Empty")
+        .custom(async (value) => {
+          /* I am making sure that the time comes in this format */
+          if (!/^\d{1,2}:\d{2}(am|pm)$/.test(value)) {
+            throw new Error("OpenTime must be in this format 8:00am");
+          }
+          return true;
+        }),
+      body("newCloseTime")
+        .trim()
+        .notEmpty()
+        .withMessage("Cant be Empty")
+        .custom(async (value) => {
+          /* I am making sure that the time comes in this format */
+          if (!/^\d{1,2}:\d{2}(am|pm)$/.test(value)) {
+            throw new Error("CloseTime must be in this format");
+          }
+          return true;
+        }),
+      ,
+      body("newDeliveryTime")
+        .trim()
+        .notEmpty()
+        .withMessage("Cant be Empty")
+        .custom(async (value) => {
+          /* I am making sure that the time comes in this format */
+          if (!/^\d{1,2}:\d{2}(am|pm)$/.test(value)) {
+            throw new Error("DeliveryTime must be in this format 8:00am");
+          }
+          return true;
+        }),
     ];
   }
 }
