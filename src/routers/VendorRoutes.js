@@ -1,4 +1,8 @@
 import { Router } from "express";
+import { GlobalMiddleware } from "../middleware/globalmiddleware";
+import { VendorController } from "../controllers/vendor_controller";
+import { VendorValidator } from "../validators/vendor_validator";
+import { UploadPic } from "../middleware/multer";
 class VendorRoutes {
   router;
   constructor() {
@@ -11,11 +15,41 @@ class VendorRoutes {
   }
 
   getRoutes() {
-    
+    this.router.get(
+      "vendor/Profile",
+      GlobalMiddleware.auth,
+      GlobalMiddleware.VendorAuth,
+      VendorController.vendorProfile,
+    );
   }
   putRoutes() {}
-  postRoutes() {}
+  postRoutes() {
+    this.router.post(
+      "applyVendor",
+      GlobalMiddleware.auth,
+      VendorValidator.Vendorapply(),
+      GlobalMiddleware.error,
+      VendorController.applyVendor,
+    );
+  }
   deleteRoutes() {}
-  patchRoutes() {}
+  patchRoutes() {
+    this.router.patch(
+      "Update/vendor/profile",
+      GlobalMiddleware.auth,
+      GlobalMiddleware.VendorAuth,
+      VendorValidator.updateVendorprofile(),
+      GlobalMiddleware.error,
+      VendorController.updateVendorProfile,
+    );
+    this.router.patch(
+      "Upload/vendor/CoverImage",
+      GlobalMiddleware.auth,
+      GlobalMiddleware.VendorAuth,
+      UploadPic.single("CoverImage", 1),
+      GlobalMiddleware.error,
+      VendorController.updateVendorProfile,
+    );
+  }
 }
 export default new VendorRoutes().router;

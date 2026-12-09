@@ -1,6 +1,6 @@
 import { validationResult } from "express-validator";
 import { verifyToken } from "../utils/jwtvalid.js";
-import User from "../models/user.js";
+import Vendors from "../models/vendors.js";
 export class GlobalMiddleware {
   static error(req, res, next) {
     const errors = validationResult(req); // this is used to initialize the validators assigned to the functions
@@ -55,6 +55,27 @@ export class GlobalMiddleware {
       if (!user || user.Role !== "Admin") {
         return res.status(401).json({
           message: "Unauthorized User - Only admin can create Cities",
+        });
+      }
+      next();
+    } catch (error) {
+      next(error);
+    }
+  }
+  static async VendorAuth(req, res, next) {
+    try {
+      const user = req.currentUser;
+      // verifying user is registered and role is vendor
+      if (!user || user.Role !== "Vendor") {
+        return res.status(401).json({
+          message: "Unauthorized User - Your not a registered user",
+        });
+      }
+      // verifying they are a registered vendor and if they have been approved by the admin
+      const vendor = await Vendors.findOne({ Owner: user.id });
+      if (!vendor || Vendors.Status !== "Approved") {
+        return res.status(401).json({
+          message: "Unauthorized Vendor - Your not a registered Vendor",
         });
       }
       next();

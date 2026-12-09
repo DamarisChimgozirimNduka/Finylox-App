@@ -102,7 +102,7 @@ class UserRouter {
       UserController.UpdateUserPassword,
     );
     this.router.patch(
-      "/upload-profile",
+      "/upload-profilepic",
       GlobalMiddleware.auth,
       UploadPic.single("ProfilePic", 1),
       UserController.UploadProfilePic,

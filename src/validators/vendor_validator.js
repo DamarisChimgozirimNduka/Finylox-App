@@ -61,7 +61,7 @@ export class VendorValidator {
         }),
     ];
   }
-  static updateVendor() {
+  static updateVendorprofile() {
     return [
       body("newBusinessname")
         .notEmpty()
