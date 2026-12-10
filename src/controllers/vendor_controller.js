@@ -9,6 +9,7 @@ export class VendorController {
     const {
       BusinessName,
       restaurantAddress,
+      city,
       openTime,
       closeTime,
       deliveryTime,
@@ -41,6 +42,7 @@ export class VendorController {
         Owner: user.id,
         RestaurantName: BusinessName,
         Address: restaurantAddress,
+        City: city,
         Status: "Pending",
         OpenTime: openTime,
         CloseTime: closeTime,

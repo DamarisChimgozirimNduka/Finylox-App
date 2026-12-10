@@ -32,7 +32,14 @@ class VendorRoutes {
       VendorController.applyVendor,
     );
   }
-  deleteRoutes() {}
+  deleteRoutes() {
+    this.router.delete(
+      "delete/vendor/profile",
+      GlobalMiddleware.auth,
+      GlobalMiddleware.VendorAuth,
+      VendorController.deleteVendoracc,
+    );
+  }
   patchRoutes() {
     this.router.patch(
       "Update/vendor/profile",
@@ -47,7 +54,6 @@ class VendorRoutes {
       GlobalMiddleware.auth,
       GlobalMiddleware.VendorAuth,
       UploadPic.single("CoverImage", 1),
-      GlobalMiddleware.error,
       VendorController.updateVendorProfile,
     );
   }

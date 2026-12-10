@@ -16,9 +16,16 @@ const VendorSchema = new Schema(
     RestaurantName: {
       type: String,
       required: true,
-      max:50,
-      min:10
+      max: 50,
+      min: 10,
     },
+    City: {
+      // to enable us track if we are operating in the vendors city
+      type: String,
+      required: true,
+      enum: ["Abuja", "Port-Harcourt", "Lagos"], // This will contain the list of cities created in cities controller by admin
+    },
+
     Address: {
       type: String,
       required: true,
@@ -28,6 +35,12 @@ const VendorSchema = new Schema(
       enum: ["Pending", "Approved", "Rejected"],
     },
     IsActive: {
+      // to help admin activate their account or block it
+      type: Boolean,
+      default: false,
+    },
+    IsOnline: {
+      // to help track when user turns on the app and when they go off the app
       type: Boolean,
       default: false,
     },

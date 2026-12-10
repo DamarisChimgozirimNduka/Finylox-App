@@ -14,7 +14,8 @@ export class UserValidator {
       body("phonenumber")
         .notEmpty()
         .withMessage("Phone Number is required")
-        .isNumeric(),
+        .isNumeric()
+        .isLength({ min: 11, max: 11 }),
 
       body("emailaddress")
         .trim()

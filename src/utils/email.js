@@ -67,7 +67,7 @@ const EmailTemp = {
     Your business, ${Businessname}, is now eligible to operate on the Finyloxx App platform.
 
     Next Steps:
-    1. Log in to your vendor account
+    1. Log in to your vendor account {Login Link from frontend will be attached} 
     2. Complete your store profile
     3. Add your products and start selling
 
@@ -85,6 +85,83 @@ const EmailTemp = {
       `HEllO ${Username},
 
    Thank you for your interest in becoming a vendor on Finyloxx App and for applying with your business, ${Businessname}.
+
+    After careful review of your application, we regret to inform you that we are unable to approve your application at this time.
+
+    This decision may be due to incomplete information, documentation that did not meet our requirements.
+
+    You are welcome to reapply in future once the above has been addressed. If you would like clarification on your application,
+    please reply to this email and our team will be happy to assist.
+
+    We appreciate your understanding and thank you for considering Finyloxx App.
+
+    Warm Regards,
+    FINLOYX TEAMS`,
+  },
+
+  pendingDriverEmail: {
+    subject: "DRIVER APPLICATION RECIEVED",
+    getText: (
+      Username,
+      LicenseNumber,
+      VehicleModel,
+      VehicleType,
+      PlateNumber,
+    ) => `HEllO ${Username},
+        Thank you for applying to become a Driver on Finloyxx App,
+
+        We are pleased to confirm that we have recieved your application with the following details:
+        LicenseNumber: ${LicenseNumber}
+        VehicleModel:${VehicleModel}
+        VehicleType:${VehicleType}
+        PlateNumber:${PlateNumber}
+
+        Our Team is currently reviewing your submissions. You will recieve an update on the next steps within 2-3 working days.
+
+        No further action is required from you at this time. We kindly ask that you monitor your email for our response. Should you have any questions, please do not hesitate to reply to this email.
+
+        Thank you for choosing to grow with Finloyxx App. We appreciate your interest and look forward to the possibility of working with you.
+
+        Warm Regards,
+       FINLOYX TEAMS `,
+  },
+
+  approvedDriverEmail: {
+    subject: "CONGRATULATIONS DRIVER APPLICATION APPROVED-FINLOYXX APP",
+    getText: (
+      Username,
+      LicenseNumber,
+      VehicleModel,
+      VehicleType,
+      PlateNumber,
+    ) => `HEllO ${Username},
+        
+      We are pleased to inform you that your application to become a Driver on Finyloxx App has been approved.
+
+      Congratulations, and welcome on board!
+
+      With the following details:
+        LicenseNumber: ${LicenseNumber}
+        VehicleModel:${VehicleModel}
+        VehicleType:${VehicleType}
+        PlateNumber:${PlateNumber}  
+        Your are now eligible to operate on the Finyloxx App platform.
+
+    Next Steps:
+    1. Log in to your Driver Account {Login page Link from frontend will be attached} 
+    2. Turn your Status to Online to recieve Orders.
+
+    Our team is available to support you as you get started. Should you require any assistance, please do not hesitate to contact us.
+        
+      Warm Regards,
+      FINLOYX TEAMS `,
+  },
+  rejectedDriverEmail: {
+    subject: "UPDATE ON YOUR DRIVER APPLICATION-FINLOYXX APP",
+    getText: (Username) =>
+      `HEllO ${Username},
+
+    Thank you for your interest in becoming a Driver on Finyloxx App,
 
     After careful review of your application, we regret to inform you that we are unable to approve your application at this time.
 
@@ -119,7 +196,12 @@ export const SendOtpEmail = async ({ Username, otp, toEmail, type }) => {
   }
 };
 
-export const SendVendorEmail = async ({ Username, Businessname, toEmail, type }) => {
+export const SendVendorEmail = async ({
+  Username,
+  Businessname,
+  toEmail,
+  type,
+}) => {
   try {
     const template = EmailTemp[type];
     if (!template) {
