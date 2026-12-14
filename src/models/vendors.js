@@ -21,9 +21,10 @@ const VendorSchema = new Schema(
     },
     City: {
       // to enable us track if we are operating in the vendors city
-      type: String,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Cities",
       required: true,
-      enum: ["Abuja", "Port-Harcourt", "Lagos"], // This will contain the list of cities created in cities controller by admin
+      unique: true,
     },
 
     Address: {

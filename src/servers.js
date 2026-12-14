@@ -8,6 +8,7 @@ import UserRouter from "./routers/UserRouter.js";
 import BannerRoutes from "./routers/BannerRoutes.js";
 import CitiesRoutes from "./routers/CitiesRoutes.js";
 import VendorRoutes from "./routers/VendorRoutes.js";
+import morgan from "morgan";
 
 export class Server {
   app = express(); // initialize the express
@@ -51,6 +52,7 @@ export class Server {
     );
 
     this.app.use(express.json()); // alaways put this to enable post request properly in json its the middleware
+    this.app.use(morgan("dev"));
   }
 
   setRoutes() {

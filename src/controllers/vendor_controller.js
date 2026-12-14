@@ -21,6 +21,13 @@ export class VendorController {
           message: "Not authorized",
         });
       }
+      // verify that the city is one we are oprating in
+      const cities = await Cities.findById(req.body.city);
+      if (!cities) {
+        return res.status(400).json({
+          message: "Please Select a Verified City",
+        });
+      }
       const vendorStatus = await Vendors.findOne({ owner: user.id });
       // checking if the user has applied at all before if no create
       if (vendorStatus) {
@@ -71,7 +78,7 @@ export class VendorController {
     //this is R in CRUD
     // I want the vendor profile to also contain details from the user collection
     const user = req.currentUser; // user details
-    if (!user) {
+    if (!user || Vendors.Status !== "Approved") {
       return res.status(401).json({
         message: "USER NOT AUTHORIZED",
       });

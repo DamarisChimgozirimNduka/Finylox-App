@@ -105,7 +105,6 @@ const EmailTemp = {
       Username,
       LicenseNumber,
       VehicleModel,
-      VehicleType,
       PlateNumber,
     ) => `HEllO ${Username},
         Thank you for applying to become a Driver on Finloyxx App,
@@ -113,7 +112,6 @@ const EmailTemp = {
         We are pleased to confirm that we have recieved your application with the following details:
         LicenseNumber: ${LicenseNumber}
         VehicleModel:${VehicleModel}
-        VehicleType:${VehicleType}
         PlateNumber:${PlateNumber}
 
         Our Team is currently reviewing your submissions. You will recieve an update on the next steps within 2-3 working days.
@@ -132,7 +130,6 @@ const EmailTemp = {
       Username,
       LicenseNumber,
       VehicleModel,
-      VehicleType,
       PlateNumber,
     ) => `HEllO ${Username},
         
@@ -143,7 +140,7 @@ const EmailTemp = {
       With the following details:
         LicenseNumber: ${LicenseNumber}
         VehicleModel:${VehicleModel}
-        VehicleType:${VehicleType}
+     
         PlateNumber:${PlateNumber}  
         Your are now eligible to operate on the Finyloxx App platform.
 
@@ -158,19 +155,24 @@ const EmailTemp = {
   },
   rejectedDriverEmail: {
     subject: "UPDATE ON YOUR DRIVER APPLICATION-FINLOYXX APP",
-    getText: (Username) =>
+    getText: (Username, LicenseNumber, VehicleModel, PlateNumber) =>
       `HEllO ${Username},
 
     Thank you for your interest in becoming a Driver on Finyloxx App,
 
     After careful review of your application, we regret to inform you that we are unable to approve your application at this time.
+     With the following details:
+        LicenseNumber: ${LicenseNumber}
+        VehicleModel:${VehicleModel}
+        PlateNumber:${PlateNumber}  
 
     This decision may be due to incomplete information, documentation that did not meet our requirements.
 
-    You are welcome to reapply in future once the above has been addressed. If you would like clarification on your application,
+    You are welcome to re-apply in future once the above has been addressed. If you would like clarification on your application,
     please reply to this email and our team will be happy to assist.
+    {the link to reapply page from frontend will be attached here }
 
-    We appreciate your understanding and thank you for considering Finyloxx App.
+    We appreciate your understanding and thank you for considering Finyloxx App. 
 
     Warm Regards,
     FINLOYX TEAMS`,
@@ -212,6 +214,37 @@ export const SendVendorEmail = async ({
       to: [toEmail],
       subject: template.subject,
       text: template.getText(Username, Businessname),
+    });
+    console.log(`Email Sent to the user ${type}`);
+  } catch (error) {
+    console.log(error);
+    throw new Error("Email not sent ");
+  }
+};
+
+export const SendDriverEmail = async ({
+  Username,
+  LicenseNumber,
+  VehicleModel,
+  PlateNumber,
+  toEmail,
+  type,
+}) => {
+  try {
+    const template = EmailTemp[type];
+    if (!template) {
+      throw new Error(`UNKNOWN EMAIL TYPE ${type}`);
+    }
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: [toEmail],
+      subject: template.subject,
+      text: template.getText(
+        Username,
+        LicenseNumber,
+        VehicleModel,
+        PlateNumber,
+      ),
     });
     console.log(`Email Sent to the user ${type}`);
   } catch (error) {
