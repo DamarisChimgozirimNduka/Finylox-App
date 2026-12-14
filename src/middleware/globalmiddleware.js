@@ -53,7 +53,7 @@ export class GlobalMiddleware {
       const user = req.currentUser;
 
       if (!user || user.Role !== "Admin") {
-        return res.status(401).json({
+        return res.status(403).json({
           message: "Unauthorized User - Only admin can create Cities",
         });
       }
@@ -67,14 +67,14 @@ export class GlobalMiddleware {
       const user = req.currentUser;
       // verifying user is registered and role is vendor
       if (!user || user.Role !== "Vendor") {
-        return res.status(401).json({
+        return res.status(403).json({
           message: "Unauthorized User - Your not a registered user",
         });
       }
       // verifying they are a registered vendor and if they have been approved by the admin
       const vendor = await Vendors.findOne({ Owner: user.id });
-      if (!vendor || Vendors.Status !== "Approved") {
-        return res.status(401).json({
+      if (!vendor || vendor.Status !== "Approved") {
+        return res.status(403).json({
           message: "Unauthorized Vendor - Your not a registered Vendor",
         });
       }

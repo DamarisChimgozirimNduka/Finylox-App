@@ -1,26 +1,24 @@
 import Drivers from "../models/drivers.js";
 import Cities from "../models/cities.js";
 import { SendDriverEmail } from "../utils/email.js";
+import User from "../models/user.js";
 
 export class DriverController {
   static async applyDriver(req, res, next) {
     const user = req.currentUser;
     const {
-      PassPort,
       HomeAddress,
       City,
-      DriverLicensePic,
       LicenseNumber,
       NinNumber,
-      NinPic,
       VehicleType,
       VehicleModel,
       PlateNumber,
       VehicleColor,
-      VehicleImage,
       EmergencyContactName,
       EmergencyContactNumber,
     } = req.body;
+    const { PassPort, DriverLicensePic, NinPic, VehicleImage } = req.file;
     try {
       if (!user) {
         return res.status(401).json({
@@ -127,6 +125,115 @@ export class DriverController {
         VehicleImage: profile.VehicleImage.path,
         EmergencyContactName: profile.EmergencyContactName,
         EmergencyContactNumber: profile.EmergencyContactNumber,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  static async updateDriverProfile(req, res, next) {
+    const user = req.currentUser;
+    if (!user) {
+      return res.status(401).json({
+        message: "UnAuthorized User",
+      });
+    }
+    const {
+      newHomeAddress,
+      newCity,
+      newLicenseNumber,
+      newNinNumber,
+      newVehicleType,
+      newVehicleModel,
+      newPlateNumber,
+      newVehicleColor,
+      newEmergencyContactName,
+      newEmergencyContactNumber,
+    } = req.body;
+
+    try {
+      const data = {};
+      if (newHomeAddress) {
+        data.HomeAddress = newHomeAddress;
+      }
+      if (newCity) {
+        data.City = newCity;
+      }
+      if (newLicenseNumber) {
+        data.LicenseNumber = newLicenseNumber;
+      }
+      if (newNinNumber) {
+        data.NinNumber = newNinNumber;
+      }
+      if (newVehicleType) {
+        data.VehicleType = newVehicleType;
+      }
+      if (newVehicleModel) {
+        data.VehicleModel = newVehicleModel;
+      }
+      if (newPlateNumber) {
+        data.PlateNumber = newPlateNumber;
+      }
+      if (newVehicleColor) {
+        data.VehicleColor = newVehicleColor;
+      }
+      if (newEmergencyContactName) {
+        data.EmergencyContactName = newEmergencyContactName;
+      }
+      if (newEmergencyContactNumber) {
+        data.EmergencyContactNumber = newEmergencyContactNumber;
+      }
+      if (req.files?.newPassPort) {
+        data.PassPort = req.files.newPassPort[0].path;
+      }
+      if (req.files?.newDriverLicensePic) {
+        data.DriverLicensePic = req.files.newDriverLicensePic[0].path;
+      }
+      if (req.files?.newNinPic) {
+        data.NinPic = req.files?.newNinPic[0].path;
+      }
+      if (req.files.newVehicleImage) {
+        data.newVehicleImage = newVehicleImage[0].path;
+      }
+      const UpdatedDriverProfile = await Drivers.findOneAndUpdate(
+        { Owner: user.id },
+        {
+          $set: { data },
+        },
+        {
+          returnDocument: "after",
+        },
+      );
+      if (UpdatedDriverProfile) {
+        return res.status(200).json({
+          message: "Driver Profile Updated",
+          UpdatedDriverProfile: UpdatedDriverProfile,
+        });
+      }
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  static async deleteDriveracc(req, res, next) {
+    // D IN CRUD
+    const user = req.currentUser;
+    try {
+      const deleteAccount = await Drivers.findOneAndDelete({ Owner: user.id }); // delete only takes the id query
+      if (!deleteAccount) {
+        return res.status(400).json({
+          message: "User not found",
+        });
+      }
+      await User.findByIdAndUpdate(
+        user.id,
+        {
+          $set: { Role: "Customer" },
+        },
+        { returnDocument: "after" },
+      );
+      return res.status(400).json({
+        message: "Account  Deleted",
       });
     } catch (error) {
       next(error);

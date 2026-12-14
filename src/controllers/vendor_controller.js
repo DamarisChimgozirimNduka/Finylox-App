@@ -154,6 +154,7 @@ export class VendorController {
       if (updateProfile) {
         return res.status(200).json({
           message: "Profile Updated",
+          updateProfile: updateProfile,
         });
       }
       return res.status(400).json({
