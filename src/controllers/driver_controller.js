@@ -18,11 +18,16 @@ export class DriverController {
       EmergencyContactName,
       EmergencyContactNumber,
     } = req.body;
-    const { PassPort, DriverLicensePic, NinPic, VehicleImage } = req.file;
+    const { PassPort, DriverLicensePic, NinPic, VehicleImage } = req.file || {}; //CAUSE ITS MORE THAN ONE UPLOAD
     try {
       if (!user) {
         return res.status(401).json({
           message: "Unauthorized",
+        });
+      }
+      if (!PassPort || !DriverLicensePic || !NinPic || !VehicleImage) {
+        return res.status(400).json({
+          message: "All documents must be Uploaded",
         });
       }
       // verify that the citiy is a city we are oprating in
@@ -33,7 +38,7 @@ export class DriverController {
         });
       }
 
-      const driverStatus = await Drivers.findOne({ owner: user.id });
+      const driverStatus = await Drivers.findOne({ Owner: user.id });
       // checking if the user has applied at all before if no create
       if (driverStatus) {
         if (driverStatus.Status === "Pending") {
@@ -43,50 +48,50 @@ export class DriverController {
           });
         }
         if (driverStatus.Status === "Approved") {
-          return res.status(400).json({
-            message: `${Drivers.user.name}has already been approved as a driver.
+          return res.status(409).json({
+            message: `${user.name} has already been approved as a driver.
           You cant apply more than once`,
           });
         }
         await Drivers.deleteOne({ _id: driverStatus._id }); //if status is reject delete the applicatin and allow reapplication
-        const newDriver = await Drivers.create({
-          Owner: user.id,
-          PassPort: PassPort.path,
-          HomeAddress: HomeAddress,
-          City: City,
-          DriverLicensePic: DriverLicensePic.path,
-          LicenseNumber: LicenseNumber,
-          NinNumber: NinNumber,
-          NinPic: NinPic.path,
-          VehicleType: VehicleType,
-          VehicleModel: VehicleModel,
-          PlateNumber: PlateNumber,
-          VehicleColor: VehicleColor,
-          VehicleImage: VehicleImage.path,
-          EmergencyContactName: EmergencyContactName,
-          EmergencyContactNumber: EmergencyContactNumber,
-          Status: "Pending",
-        });
-        if (!newDriver) {
-          return res.status(400).json({
-            message: "Application Failed",
-          });
-        }
-        await SendDriverEmail({
-          Username: user.name,
-          LicenseNumber: LicenseNumber,
-          VehicleModel: VehicleModel,
-          VehicleType: VehicleType,
-          PlateNumber: PlateNumber,
-          toEmail: user.emailaddress,
-          type: "pendingDriverEmail",
-        });
-        return res.status(200).json({
-          message: "Application Sent Check Your Mail",
+      }
+      const newDriver = await Drivers.create({
+        Owner: user.id,
+        PassPort: PassPort?.[0]?.path,
+        HomeAddress: HomeAddress,
+        City: City,
+        DriverLicensePic: DriverLicensePic?.[0]?.path,
+        LicenseNumber: LicenseNumber,
+        NinNumber: NinNumber,
+        NinPic: NinPic?.[0]?.path,
+        VehicleType: VehicleType,
+        VehicleModel: VehicleModel,
+        PlateNumber: PlateNumber,
+        VehicleColor: VehicleColor,
+        VehicleImage: VehicleImage?.[0]?.path,
+        EmergencyContactName: EmergencyContactName,
+        EmergencyContactNumber: EmergencyContactNumber,
+        Status: "Pending",
+      });
+      if (!newDriver) {
+        return res.status(400).json({
+          message: "Application Failed",
         });
       }
+      await SendDriverEmail({
+        Username: user.name,
+        LicenseNumber: LicenseNumber,
+        VehicleModel: VehicleModel,
+        VehicleType: VehicleType,
+        PlateNumber: PlateNumber,
+        toEmail: user.emailaddress,
+        type: "pendingDriverEmail",
+      });
+      return res.status(201).json({
+        message: "Application Sent Check Your Mail",
+      });
     } catch (error) {
-      next();
+      next(error);
     }
   }
   static async getdriverProfile(req, res, next) {
@@ -114,15 +119,15 @@ export class DriverController {
         emailaddress: profile.Owner.emailaddress,
         HomeAddress: profile.HomeAddress,
         City: profile.City,
-        DriverLicensePic: profile.DriverLicensePic.path,
+        DriverLicensePic: profile.DriverLicensePic,
         LicenseNumber: profile.LicenseNumber,
         NinNumber: profile.NinNumber,
-        NinPic: profile.NinPic.path,
+        NinPic: profile.NinPic,
         VehicleType: profile.VehicleType,
         VehicleModel: profile.VehicleModel,
         PlateNumber: profile.PlateNumber,
         VehicleColor: profile.VehicleColor,
-        VehicleImage: profile.VehicleImage.path,
+        VehicleImage: profile.VehicleImage,
         EmergencyContactName: profile.EmergencyContactName,
         EmergencyContactNumber: profile.EmergencyContactNumber,
       });
@@ -190,10 +195,10 @@ export class DriverController {
         data.DriverLicensePic = req.files.newDriverLicensePic[0].path;
       }
       if (req.files?.newNinPic) {
-        data.NinPic = req.files?.newNinPic[0].path;
+        data.NinPic = req.files.newNinPic[0].path;
       }
       if (req.files.newVehicleImage) {
-        data.newVehicleImage = newVehicleImage[0].path;
+        data.VehicleImage = req.files.newVehicleImage[0].path;
       }
       const UpdatedDriverProfile = await Drivers.findOneAndUpdate(
         { Owner: user.id },
@@ -232,7 +237,7 @@ export class DriverController {
         },
         { returnDocument: "after" },
       );
-      return res.status(400).json({
+      return res.status(200).json({
         message: "Account  Deleted",
       });
     } catch (error) {
