@@ -7,38 +7,43 @@ const DriversSchema = new Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User", // reference to the USER MODEL
       required: true,
-      unique: true, // this helped me ensure a user cant be own 2 drivers account
+      unique: true, // this helped me ensure a user cant own 2 drivers account
     },
     PassPort: {
       type: String,
       default: "",
+      unique: true,
     },
     HomeAddress: {
       type: String,
       required: true,
+      unique: true,
     },
     City: {
       // to enable us track if we are operating in the drivers city
       type: mongoose.Schema.Types.ObjectId,
       ref: "Cities",
       required: true,
-      unique: true,
     },
     DriverLicensePic: {
       type: String,
       required: true,
+      unique: true,
     },
     LicenseNumber: {
       type: String,
       required: true,
+      unique: true,
     },
     NinNumber: {
       type: String,
       required: true,
+      unique: true,
     },
     NinPic: {
       type: String,
       required: true,
+      unique: true,
     },
     VehicleType: {
       type: String,
@@ -52,6 +57,7 @@ const DriversSchema = new Schema(
     PlateNumber: {
       type: String,
       required: true,
+      unique: true,
     },
     VehicleColor: {
       type: String,

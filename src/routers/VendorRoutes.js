@@ -16,7 +16,7 @@ class VendorRoutes {
 
   getRoutes() {
     this.router.get(
-      "vendor/Profile",
+      "/vendorProfile",
       GlobalMiddleware.auth,
       GlobalMiddleware.VendorAuth,
       VendorController.vendorProfile,
@@ -25,7 +25,7 @@ class VendorRoutes {
   putRoutes() {}
   postRoutes() {
     this.router.post(
-      "applyVendor",
+      "/applyVendor",
       GlobalMiddleware.auth,
       VendorValidator.Vendorapply(),
       GlobalMiddleware.error,
@@ -34,7 +34,7 @@ class VendorRoutes {
   }
   deleteRoutes() {
     this.router.delete(
-      "delete/vendor/profile",
+      "/delete/vendorprofile",
       GlobalMiddleware.auth,
       GlobalMiddleware.VendorAuth,
       VendorController.deleteVendoracc,
@@ -42,7 +42,7 @@ class VendorRoutes {
   }
   patchRoutes() {
     this.router.patch(
-      "Update/vendor/profile",
+      "/Update/vendorprofile",
       GlobalMiddleware.auth,
       GlobalMiddleware.VendorAuth,
       VendorValidator.updateVendorprofile(),
@@ -50,7 +50,7 @@ class VendorRoutes {
       VendorController.updateVendorProfile,
     );
     this.router.patch(
-      "Upload/vendor/CoverImage",
+      "/Upload/vendorCoverImage",
       GlobalMiddleware.auth,
       GlobalMiddleware.VendorAuth,
       UploadPic.single("CoverImage", 1),

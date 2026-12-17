@@ -52,7 +52,7 @@ export class Server {
     );
 
     this.app.use(express.json()); // alaways put this to enable post request properly in json its the middleware
-    this.app.use(morgan("dev"));
+    this.app.use(morgan("dev")); // enables logging acess time
   }
 
   setRoutes() {
@@ -60,10 +60,8 @@ export class Server {
     this.app.use("/api/banner", BannerRoutes);
     this.app.use("/api/cities", CitiesRoutes);
     this.app.use("/api/vendor", VendorRoutes);
+    this.app.use("/api/driver", DriverRoutes);
   }
-  /**
-    this is me telling express that any request that has /api/user should be sent to userrouter.js to handle the routing
-   */
   // API DOCUMENTATION FOR SWAGGER DOCS
   swaggerConfig() {
     this.app.use("/api-docs", swagger_ui.serve, swagger_ui.setup(swaggerDocs)); // to enable swagger ui express
