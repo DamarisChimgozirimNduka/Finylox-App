@@ -54,8 +54,8 @@ export class VendorValidator {
         .withMessage("Cant be Empty")
         .custom(async (value) => {
           /* I am making sure that the time comes in this format */
-          if (!/^\d{1,2}:\d{2}(am|pm)$/.test(value)) {
-            throw new Error("DeliveryTime must be in this format 8:00am");
+          if (!/^\d{1,2}:\d{2}$/.test(value)) {
+            throw new Error("DeliveryTime must be in this format 8:00");
           }
           return true;
         }),

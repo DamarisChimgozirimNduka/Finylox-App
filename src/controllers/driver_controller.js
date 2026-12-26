@@ -18,7 +18,7 @@ export class DriverController {
       EmergencyContactName,
       EmergencyContactNumber,
     } = req.body;
-    const { PassPort, DriverLicensePic, NinPic, VehicleImage } = req.file || {}; //CAUSE ITS MORE THAN ONE UPLOAD
+    const { PassPort, DriverLicensePic, NinPic, VehicleImage } = req.files || {}; //CAUSE ITS MORE THAN ONE UPLOAD
     try {
       if (!user) {
         return res.status(401).json({

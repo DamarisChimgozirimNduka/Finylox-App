@@ -1,3 +1,4 @@
+import Cities from "../models/cities.js";
 import User from "../models/user.js";
 import Vendors from "../models/vendors.js";
 import { SendVendorEmail } from "../utils/email.js";
@@ -7,7 +8,7 @@ export class VendorController {
     // C IN CRUD
     const user = req.currentUser;
     const {
-      BusinessName,
+      Businessname,
       restaurantAddress,
       city,
       openTime,
@@ -47,7 +48,7 @@ export class VendorController {
       }
       const newVendor = await Vendors.create({
         Owner: user.id,
-        RestaurantName: BusinessName,
+        RestaurantName: Businessname,
         Address: restaurantAddress,
         City: city,
         Status: "Pending",
@@ -62,7 +63,7 @@ export class VendorController {
       }
       await SendVendorEmail({
         Username: user.name,
-        Businessname: BusinessName,
+        Businessname: Businessname,
         toEmail: user.emailaddress,
         type: "pendingVendorEmail",
       });

@@ -20,7 +20,7 @@ class DriverRoutes {
       "/getdriverProfile",
       GlobalMiddleware.auth,
       GlobalMiddleware.DriverAuth,
-      DriverController.applyDriver,
+      DriverController.getdriverProfile,
     );
   }
   putRoutes() {}
@@ -28,7 +28,6 @@ class DriverRoutes {
     this.router.post(
       "/applyDriver",
       GlobalMiddleware.auth,
-      GlobalMiddleware.DriverAuth,
       UploadPic.fields([
         { name: "PassPort", maxCount: 1 },
         { name: "DriverLicensePic", maxCount: 1 },

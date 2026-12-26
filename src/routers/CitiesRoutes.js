@@ -18,7 +18,7 @@ class CitiesRoutes {
     this.router.get(
       "/getCities",
       GlobalMiddleware.auth,
-      GlobalMiddleware.cities,
+      GlobalMiddleware.Admin,
       CityController.getCities,
     );
   }
@@ -27,7 +27,7 @@ class CitiesRoutes {
     this.router.post(
       "/addCities",
       GlobalMiddleware.auth,
-      GlobalMiddleware.cities,
+      GlobalMiddleware.Admin,
       CityValidator.addcities(),
       GlobalMiddleware.error,
       CityController.addCity,
@@ -35,17 +35,17 @@ class CitiesRoutes {
   }
   deleteRoutes() {
     this.router.delete(
-      "/deletCities:id",
+      "/deletCities/:id",
       GlobalMiddleware.auth,
-      GlobalMiddleware.cities,
+      GlobalMiddleware.Admin,
       CityController.deleteCities,
     );
   }
   patchRoutes() {
     this.router.patch(
-      "/updateCities:id",
+      "/updateCities/:id",
       GlobalMiddleware.auth,
-      GlobalMiddleware.cities,
+      GlobalMiddleware.Admin,
       CityValidator.updateCity(),
       GlobalMiddleware.error,
       CityController.updateCities,

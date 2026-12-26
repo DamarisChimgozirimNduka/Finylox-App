@@ -35,27 +35,14 @@ export class GlobalMiddleware {
       });
     }
   }
-  static async banner(req, res, next) {
-    try {
-      const user = req.currentUser;
 
-      if (!user || user.Role !== "Admin") {
-        return res.status(401).json({
-          message: "Unauthorized User - Only admin can create banner",
-        });
-      }
-      next();
-    } catch (error) {
-      next(error);
-    }
-  }
-  static async cities(req, res, next) {
+  static async Admin(req, res, next) {
     try {
       const user = req.currentUser;
 
       if (!user || user.Role !== "Admin") {
         return res.status(403).json({
-          message: "Unauthorized User - Only admin can create Cities",
+          message: "Unauthorized User - Only admin",
         });
       }
       next();

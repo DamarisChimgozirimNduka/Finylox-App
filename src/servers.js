@@ -9,6 +9,8 @@ import BannerRoutes from "./routers/BannerRoutes.js";
 import CitiesRoutes from "./routers/CitiesRoutes.js";
 import VendorRoutes from "./routers/VendorRoutes.js";
 import morgan from "morgan";
+import AdminRoutes from "./routers/AdminRoutes.js";
+import DriverRoutes from "./routers/DriverRoutes.js";
 
 export class Server {
   app = express(); // initialize the express
@@ -61,6 +63,7 @@ export class Server {
     this.app.use("/api/cities", CitiesRoutes);
     this.app.use("/api/vendor", VendorRoutes);
     this.app.use("/api/driver", DriverRoutes);
+    this.app.use("/api/admin", AdminRoutes);
   }
   // API DOCUMENTATION FOR SWAGGER DOCS
   swaggerConfig() {
@@ -72,19 +75,17 @@ export class Server {
       const errorStatus =
         req.errorStatus ||
         500; /* This means that if there is no error status passed then pass 500 */
-      res.status(errorStatus).json({
+      return res.status(errorStatus).json({
         message: error || "something went wrong",
       });
-      next();
     });
   }
 
   error404handler() {
     this.app.use((req, res, next) => {
-      res.status(404).json({
+      return res.status(404).json({
         message: "Error 404 page not found",
       });
-      next();
     });
   }
 }

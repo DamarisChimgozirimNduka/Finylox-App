@@ -1,3 +1,5 @@
+import { body } from "express-validator";
+
 export class DriverValidator {
   static applyDriver() {
     return [
@@ -10,7 +12,7 @@ export class DriverValidator {
         .trim()
         .notEmpty()
         .withMessage("LicenseNumber is required")
-        .isAlphaNumeric()
+        .isAlphanumeric()
         .isLength({ min: 11, max: 11 })
         .withMessage("LicenseNumber must be 11 digits"),
 
@@ -36,7 +38,7 @@ export class DriverValidator {
         .trim()
         .notEmpty()
         .withMessage("PlateNumber is required")
-        .isAlphaNumeric()
+        .isAlphanumeric()
         .isLength({ min: 11, max: 11 })
         .withMessage("PlateNumber must be 11 digits"),
 
@@ -50,9 +52,10 @@ export class DriverValidator {
         .notEmpty()
         .withMessage("EmergencyContactName is required"),
 
-      body(" EmergencyContactNumber")
+      body("EmergencyContactNumber")
         .trim()
         .notEmpty()
+        .isNumeric()
         .withMessage(" EmergencyContactNumber is required"),
     ];
   }
@@ -68,7 +71,7 @@ export class DriverValidator {
         .trim()
         .notEmpty()
         .withMessage("newLicenseNumber is required")
-        .isAlphaNumeric()
+        .isAlphanumeric()
         .isLength({ min: 11, max: 11 })
         .withMessage("newLicenseNumber must be 11 digits"),
 
@@ -94,7 +97,7 @@ export class DriverValidator {
         .trim()
         .notEmpty()
         .withMessage("PlateNumber is required")
-        .isAlphaNumeric()
+        .isAlphanumeric()
         .isLength({ min: 11, max: 11 })
         .withMessage("newPlateNumber must be 11 digits"),
 

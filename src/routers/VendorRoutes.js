@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { GlobalMiddleware } from "../middleware/globalmiddleware";
-import { VendorController } from "../controllers/vendor_controller";
-import { VendorValidator } from "../validators/vendor_validator";
-import { UploadPic } from "../middleware/multer";
+import { GlobalMiddleware } from "../middleware/globalmiddleware.js";
+import { VendorController } from "../controllers/vendor_controller.js";
+import { VendorValidator } from "../validators/vendor_validator.js";
+import { UploadPic } from "../middleware/multer.js";
 class VendorRoutes {
   router;
   constructor() {

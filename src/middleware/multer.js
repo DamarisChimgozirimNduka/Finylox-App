@@ -36,21 +36,21 @@ const storage = new CloudinaryStorage({
 // what type of docs will be allowed this is like the middleware or gate pass that determines what and what is allowed through the multer
 const ImageFilter = (req, file, cb) => {
   //gateway for the image
-  if (file.mimetype === "image/") {
+  if (file.mimetype.startsWith("image/")) {
     cb(null, true);
   } else {
     cb(new Error("only image allowed"), false);
   }
 };
 const AudioFilter = (req, file, cb) => {
-  if (file.mimetype === "audio/") {
+  if (file.mimetype.startsWith("audio/")) {
     cb(null, true);
   } else {
     cb(new Error("only audio allowed"), false);
   }
 };
 const VideoFilter = (req, file, cb) => {
-  if (file.mimetype === "video/") {
+  if (file.mimetype.startsWith("video/")) {
     cb(null, true);
   } else {
     cb(new Error("only video allowed"), false);
